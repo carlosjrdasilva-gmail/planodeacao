@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Ação Estratégico 5W2H - Premium</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #102a43;
+            --accent: #b4975a;
+            --border: #bcccdc;
+            --text: #243b53;
+            --status-ok: #27ae60;
+            --status-warn: #f1c40f;
+            --status-crit: #e74c3c;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background: #d9e2ec;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: "Times New Roman", serif;
+            color: var(--text);
+        }
+
+        /* Toolbar */
+        .toolbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background: white;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: 1px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        button:hover { background: #f0f4f8; }
+        .active-btn { background: var(--primary); color: white; }
+
+        /* Documento */
+        #doc-paper {
+            background: white;
+            margin-top: 70px;
+            margin-bottom: 40px;
+            padding: 15mm;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+
+        .portrait { width: 210mm; min-height: 297mm; }
+        .landscape { width: 297mm; min-height: 210mm; }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .logo-area {
+            width: 160px; height: 65px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            border: 1px dashed var(--border);
+        }
+
+        .logo-area img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .header-info { text-align: right; }
+        .header-info p { margin: 0; font-size: 10pt; font-weight: bold; color: var(--accent); }
+
+        /* Título */
+        .plan-title-container { text-align: center; margin-bottom: 25px; }
+        .plan-title-container input {
+            width: 100%; border: none; text-align: center; font-size: 22pt;
+            font-weight: bold; text-transform: uppercase; color: var(--primary);
+            font-family: "Times New Roman", serif; outline: none; background: transparent;
+        }
+
+        /* Meta Dados */
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .field-group { border-bottom: 1px solid #d1d9e6; padding: 4px 0; }
+        .field-group label { display: block; font-size: 7pt; font-weight: bold; text-transform: uppercase; color: #486581; }
+        .field-group input, .field-group textarea {
+            width: 100%; border: none; outline: none; background: transparent; 
+            font-size: 10pt; font-family: Arial, sans-serif;
+        }
+
+        /* 5W2H Item */
+        .action-item { border: 1px solid var(--primary); margin-bottom: 20px; break-inside: avoid; }
+        
+        .action-header {
+            background: var(--primary); color: white; padding: 8px 15px; 
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: bold; font-size: 9pt;
+        }
+
+        .status-selector {
+            background: #fff; color: #000; border-radius: 3px; border: none;
+            font-size: 8pt; padding: 2px 5px; cursor: pointer; font-weight: bold;
+        }
+
+        .landscape .item-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+        .portrait .item-grid { display: grid; grid-template-columns: 1fr; }
+
+        .sub-field { padding: 10px; border: 0.5px solid #f0f4f8; position: relative; }
+        .portrait .sub-field { border-bottom: 1px solid #eee; }
+        .sub-field label { display: block; font-size: 7pt; font-weight: bold; color: #829ab1; text-transform: uppercase; margin-bottom: 3px; }
+        
+        textarea { width: 100%; border: none; resize: none; overflow: hidden; font-size: 9pt; font-family: Arial, sans-serif; line-height: 1.4; }
+
+        /* Assinaturas */
+        .signature-section {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            break-inside: avoid;
+        }
+
+        .sig-box { text-align: center; }
+        .sig-line { width: 90%; border-top: 1px solid var(--primary); margin: 0 auto 10px; }
+        .sig-box input { width: 100%; border: none; text-align: center; outline: none; background: transparent; }
+        .name-input { font-size: 10pt; font-weight: bold; color: var(--primary); font-family: Arial; }
+        .role-input { font-size: 8pt; color: #666; text-transform: uppercase; font-family: Arial; }
+
+        /* Cores de Status */
+        .status-ok { border-left: 5px solid var(--status-ok) !important; }
+        .status-warn { border-left: 5px solid var(--status-warn) !important; }
+        .status-crit { border-left: 5px solid var(--status-crit) !important; }
+
+        @media print {
+            .toolbar, .btn-del, .status-selector { display: none !important; }
+            body { background: white; padding: 0; }
+            #doc-paper { margin: 0; box-shadow: none; width: 100% !important; padding: 10mm; }
+            .logo-area { border: none !important; }
+        }
+
+        .no-border { border: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <button id="pBtn" class="active-btn" onclick="switchLayout('portrait')">📄 Retrato</button>
+        <button id="lBtn" onclick="switchLayout('landscape')">↔️ Paisagem</button>
+        <button onclick="addNewAction()" style="background: #27ae60; color: white; border: none;">+ Adicionar Ação</button>
+        <button onclick="window.print()">📥 PDF / Imprimir</button>
+        <button onclick="downloadJPG()">🖼️ Baixar JPG</button>
+    </div>
+
+    <div id="doc-paper" class="portrait">
+        <div class="header">
+            <div id="logo-box" class="logo-area" onclick="document.getElementById('logoInput').click()">
+                <span id="logoLabel" style="font-size: 8pt; color: #ccc;">LOGO EMPRESA</span>
+                <img id="logoImg" src="">
+                <input type="file" id="logoInput" hidden accept="image/*" onchange="handleLogo(this)">
+            </div>
+            <div class="header-info">
+                <p>RELATÓRIO DE PERFORMANCE ESTRATÉGICA</p>
+                <div style="font-size: 8pt; color: #666;">Emissão: <span id="currentDate"></span></div>
+            </div>
+        </div>
+
+        <div class="plan-title-container">
+            <input type="text" placeholder="NOME DO PLANO DE AÇÃO" value="PLANO DE AÇÃO ESTRATÉGICO">
+        </div>
+
+        <div class="meta-info">
+            <div class="field-group"><label>Empresa</label><input type="text" placeholder="Nome Fantasia"></div>
+            <div class="field-group"><label>Setor / Unidade</label><input type="text" placeholder="Ex: Operações"></div>
+            <div class="field-group"><label>Responsável Geral</label><input type="text" placeholder="Nome do Gestor"></div>
+            <div class="field-group"><label>Período de Vigência</label><input type="text" placeholder="Ex: Q1 - 2026"></div>
+            <div class="field-group" style="grid-column: span 100%;"><label>Objetivo Principal & KPIs</label><textarea rows="1" oninput="autoResize(this)" placeholder="O que pretendemos alcançar e como mediremos?"></textarea></div>
+            <div class="field-group" style="grid-column: span 100%; border-color: var(--status-crit);"><label>Análise de Riscos & Contingência</label><textarea rows="1" oninput="autoResize(this)" placeholder="O que pode impedir o sucesso e qual o plano B?"></textarea></div>
+        </div>
+
+        <div id="actions-list" class="action-container"></div>
+
+        <div class="signature-section">
+            <div class="sig-box">
+                <div class="sig-line"></div>
+                <input type="text" class="name-input" placeholder="Responsável pela Execução">
+                <input type="text" class="role-input" placeholder="Assinatura e Data">
+            </div>
+            <div class="sig-box">
+                <div class="sig-line"></div>
+                <input type="text" class="name-input" placeholder="Aprovação (Diretoria/GP)">
+                <input type="text" class="role-input" placeholder="Assinatura e Data">
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center; font-size: 7pt; color: #bbb; text-transform: uppercase; letter-spacing: 1px;">
+            Documento Estritamente Confidencial - Propriedade Intelectual da Empresa
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('pt-BR');
+        let actionsData = [{ id: Date.now(), status: 'default' }];
+
+        function switchLayout(mode) {
+            const paper = document.getElementById('doc-paper');
+            paper.className = mode;
+            document.getElementById('pBtn').classList.toggle('active-btn', mode === 'portrait');
+            document.getElementById('lBtn').classList.toggle('active-btn', mode === 'landscape');
+            renderActions();
+        }
+
+        function handleLogo(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('logoImg').src = e.target.result;
+                    document.getElementById('logoLabel').style.display = 'none';
+                    document.getElementById('logo-box').style.border = 'none';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = el.scrollHeight + 'px';
+        }
+
+        function updateStatus(id, colorClass) {
+            const index = actionsData.findIndex(a => a.id == id);
+            actionsData[index].status = colorClass;
+            renderActions();
+        }
+
+        function addNewAction() {
+            actionsData.push({ id: Date.now(), status: 'default' });
+            renderActions();
+        }
+
+        function removeAction(id) {
+            actionsData = actionsData.filter(a => a.id !== id);
+            renderActions();
+        }
+
+        function renderActions() {
+            const container = document.getElementById('actions-list');
+            container.innerHTML = '';
+            actionsData.forEach((action, index) => {
+                const div = document.createElement('div');
+                div.className = `action-item ${action.status !== 'default' ? action.status : ''}`;
+                div.innerHTML = `
+                    <div class="action-header">
+                        <span>AÇÃO #${index + 1}</span>
+                        <div>
+                            <select class="status-selector" onchange="updateStatus(${action.id}, this.value)">
+                                <option value="default" ${action.status === 'default' ? 'selected' : ''}>DEFINIR STATUS</option>
+                                <option value="status-ok" ${action.status === 'status-ok' ? 'selected' : ''}>🟢 NO PRAZO</option>
+                                <option value="status-warn" ${action.status === 'status-warn' ? 'selected' : ''}>🟡 ATENÇÃO</option>
+                                <option value="status-crit" ${action.status === 'status-crit' ? 'selected' : ''}>🔴 CRÍTICO</option>
+                            </select>
+                            <span class="btn-del" style="cursor:pointer; font-size: 10pt; margin-left: 15px;" onclick="removeAction(${action.id})">✖</span>
+                        </div>
+                    </div>
+                    <div class="item-grid">
+                        <div class="sub-field"><label>What (O quê)</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>Why (Por quê)</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>Who (Quem)</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>Where (Onde)</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>When (Quando)</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>How (Como)</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>How Much (R$)</label><textarea oninput="autoResize(this)"></textarea></div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            document.querySelectorAll('textarea').forEach(autoResize);
+        }
+
+        function downloadJPG() {
+            const paper = document.getElementById('doc-paper');
+            const logoBox = document.getElementById('logo-box');
+            logoBox.classList.add('no-border');
+            
+            html2canvas(paper, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'plano_estrategico_premium.jpg';
+                link.href = canvas.toDataURL('image/jpeg', 0.9);
+                link.click();
+                if(!document.getElementById('logoImg').src) logoBox.classList.remove('no-border');
+            });
+        }
+
+        renderActions();
+    </script>
+</body>
+</html>

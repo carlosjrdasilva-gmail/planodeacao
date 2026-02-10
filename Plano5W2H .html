@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Ação Estratégico 5W2H</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #102a43;
+            --accent: #b4975a;
+            --border: #bcccdc;
+            --text: #243b53;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background: #d9e2ec;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: "Times New Roman", serif;
+            color: var(--text);
+        }
+
+        /* Toolbar */
+        .toolbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background: white;
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: 1px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        button:hover { background: #f0f4f8; }
+        .active-btn { background: var(--primary); color: white; }
+
+        /* Documento */
+        #doc-paper {
+            background: white;
+            margin-top: 60px;
+            margin-bottom: 40px;
+            padding: 15mm;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .portrait { width: 210mm; min-height: 297mm; }
+        .landscape { width: 297mm; min-height: 210mm; }
+
+        /* Cabeçalho */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .logo-area {
+            width: 160px; height: 60px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            border: 1px dashed var(--border);
+        }
+
+        .logo-area img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .header-info { text-align: right; }
+        .header-info p { margin: 0; font-size: 9pt; font-weight: bold; color: var(--accent); }
+
+        /* Título */
+        .plan-title-container { text-align: center; margin-bottom: 20px; }
+        .plan-title-container input {
+            width: 100%; border: none; text-align: center; font-size: 20pt;
+            font-weight: bold; text-transform: uppercase; color: var(--primary);
+            font-family: "Times New Roman", serif; outline: none; background: transparent;
+        }
+
+        /* Meta Dados */
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #fafbfc;
+            padding: 10px;
+        }
+
+        .field-group { border-bottom: 1px solid #e0e6ed; padding: 4px 0; }
+        .field-group label { display: block; font-size: 7.5pt; font-weight: bold; text-transform: uppercase; color: #627d98; }
+        .field-group input, .field-group textarea {
+            width: 100%; border: none; outline: none; background: transparent; 
+            font-size: 10.5pt; font-family: Arial, sans-serif;
+        }
+
+        /* 5W2H */
+        .action-item { border: 1px solid var(--primary); margin-bottom: 15px; break-inside: avoid; }
+        .action-header {
+            background: var(--primary); color: white; padding: 5px 12px; 
+            display: flex; justify-content: space-between; font-weight: bold; font-size: 9pt;
+        }
+
+        .landscape .item-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+        .portrait .item-grid { display: grid; grid-template-columns: 1fr; }
+
+        .sub-field { padding: 8px; border: 0.5px solid #f0f4f8; }
+        .portrait .sub-field { border-bottom: 1px solid #eee; }
+        .sub-field label { display: block; font-size: 7pt; font-weight: bold; color: #829ab1; text-transform: uppercase; }
+        
+        textarea { width: 100%; border: none; resize: none; overflow: hidden; font-size: 9.5pt; font-family: Arial, sans-serif; }
+
+        /* Seção de Assinaturas */
+        .signature-section {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            break-inside: avoid;
+        }
+
+        .sig-box {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sig-line {
+            width: 80%;
+            border-top: 1px solid var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .sig-box input {
+            width: 100%;
+            border: none;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            outline: none;
+            background: transparent;
+        }
+
+        .name-input { font-size: 10pt; font-weight: bold; color: var(--primary); }
+        .role-input { font-size: 8pt; color: #666; text-transform: uppercase; }
+
+        /* Exportação */
+        @media print {
+            .toolbar, .btn-del { display: none !important; }
+            body { background: white; padding: 0; }
+            #doc-paper { margin: 0; box-shadow: none; width: 100% !important; padding: 10mm; }
+            .logo-area { border: none !important; }
+        }
+
+        .no-border { border: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <button id="pBtn" class="active-btn" onclick="switchLayout('portrait')">📄 Retrato</button>
+        <button id="lBtn" onclick="switchLayout('landscape')">↔️ Paisagem</button>
+        <button onclick="addNewAction()" style="background: #27ae60; color: white; border: none;">+ Ação</button>
+        <button onclick="window.print()">📥 Salvar PDF / Imprimir</button>
+        <button onclick="downloadJPG()">🖼️ Baixar JPG</button>
+    </div>
+
+    <div id="doc-paper" class="portrait">
+        <div class="header">
+            <div id="logo-box" class="logo-area" onclick="document.getElementById('logoInput').click()">
+                <span id="logoLabel" style="font-size: 8pt; color: #ccc;">LOGO EMPRESA</span>
+                <img id="logoImg" src="">
+                <input type="file" id="logoInput" hidden accept="image/*" onchange="handleLogo(this)">
+            </div>
+            <div class="header-info">
+                <p>RELATÓRIO DE GESTÃO ESTRATÉGICA</p>
+                <div style="font-size: 8pt; color: #666;">Data: <span id="currentDate"></span></div>
+            </div>
+        </div>
+
+        <div class="plan-title-container">
+            <input type="text" placeholder="TÍTULO DO PLANO DE AÇÃO" value="PLANO DE AÇÃO ESTRATÉGICO">
+        </div>
+
+        <div class="meta-info">
+            <div class="field-group"><label>Empresa</label><input type="text" placeholder="..."></div>
+            <div class="field-group"><label>Setor</label><input type="text" placeholder="..."></div>
+            <div class="field-group"><label>Responsável</label><input type="text" placeholder="..."></div>
+            <div class="field-group"><label>Vigência</label><input type="text" placeholder="..."></div>
+            <div class="field-group" style="grid-column: span 100%;"><label>Objetivo Central</label><textarea rows="1" oninput="autoResize(this)" placeholder="..."></textarea></div>
+        </div>
+
+        <div id="actions-list" class="action-container"></div>
+
+        <div class="signature-section">
+            <div class="sig-box">
+                <div class="sig-line"></div>
+                <input type="text" class="name-input" placeholder="Nome do Responsável">
+                <input type="text" class="role-input" placeholder="Cargo / Setor">
+            </div>
+            <div class="sig-box">
+                <div class="sig-line"></div>
+                <input type="text" class="name-input" placeholder="Nome do Aprovador">
+                <input type="text" class="role-input" placeholder="Diretoria / Gestão">
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center; font-size: 7pt; color: #bbb;">
+            Documento Gerencial Confidencial
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('pt-BR');
+        let actionsData = [{ id: Date.now() }];
+
+        function switchLayout(mode) {
+            const paper = document.getElementById('doc-paper');
+            paper.className = mode;
+            document.getElementById('pBtn').classList.toggle('active-btn', mode === 'portrait');
+            document.getElementById('lBtn').classList.toggle('active-btn', mode === 'landscape');
+            renderActions();
+        }
+
+        function handleLogo(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('logoImg').src = e.target.result;
+                    document.getElementById('logoLabel').style.display = 'none';
+                    document.getElementById('logo-box').style.border = 'none';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = el.scrollHeight + 'px';
+        }
+
+        function addNewAction() {
+            actionsData.push({ id: Date.now() });
+            renderActions();
+        }
+
+        function removeAction(id) {
+            actionsData = actionsData.filter(a => a.id !== id);
+            renderActions();
+        }
+
+        function renderActions() {
+            const container = document.getElementById('actions-list');
+            container.innerHTML = '';
+            actionsData.forEach((action, index) => {
+                const div = document.createElement('div');
+                div.className = 'action-item';
+                div.innerHTML = `
+                    <div class="action-header">
+                        <span>ITEM #${index + 1}</span>
+                        <span class="btn-del" style="cursor:pointer; font-size: 8pt;" onclick="removeAction(${action.id})">✖</span>
+                    </div>
+                    <div class="item-grid">
+                        <div class="sub-field"><label>What</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>Why</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>Who</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>Where</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>When</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>How</label><textarea oninput="autoResize(this)"></textarea></div>
+                        <div class="sub-field"><label>How Much</label><textarea oninput="autoResize(this)"></textarea></div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            document.querySelectorAll('textarea').forEach(autoResize);
+        }
+
+        function downloadJPG() {
+            const paper = document.getElementById('doc-paper');
+            const logoBox = document.getElementById('logo-box');
+            logoBox.classList.add('no-border');
+            
+            html2canvas(paper, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'plano_de_acao.jpg';
+                link.href = canvas.toDataURL('image/jpeg', 0.9);
+                link.click();
+                if(!document.getElementById('logoImg').src) logoBox.classList.remove('no-border');
+            });
+        }
+
+        renderActions();
+    </script>
+</body>
+</html>
